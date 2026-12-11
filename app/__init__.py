@@ -97,4 +97,9 @@ def create_app(config=None):
 
     with app.app_context():
         db.create_all()
+        if os.environ.get("AUTO_SEED", "true").lower() in ("1", "true", "yes"):
+            from .models import User
+            if User.query.count() == 0:
+                from .seed import seed_all
+                seed_all(reset=False)
     return app
