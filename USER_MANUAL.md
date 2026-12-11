@@ -1,5 +1,7 @@
 # SmartLearn User Manual
 
+**PDF version:** [SmartLearn-User-Manual.pdf](docs/SmartLearn-User-Manual.pdf)
+
 ## 1. Accessing SmartLearn
 
 Public website:

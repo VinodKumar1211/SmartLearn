@@ -1,5 +1,8 @@
 # SmartLearn – AI Powered E-Learning Platform (Python + Flask)
 
+**User manual:** [SmartLearn-User-Manual.pdf](docs/SmartLearn-User-Manual.pdf)  
+**Online instructions:** [USER_MANUAL.md](USER_MANUAL.md)
+
 A complete, runnable implementation of the **SmartLearn** project report: all **17 modules**, four roles
 (student, teacher, parent, admin) and **ML/NLP models trained on large datasets** that are included
 (≈ 350,000 rows) and can be regenerated at any size.
