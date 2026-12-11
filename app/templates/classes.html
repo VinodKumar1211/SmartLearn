@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}My Classes{% endblock %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h3>My Classes</h3>
+<form method="get"><select class="form-select" name="class_level" onchange="this.form.submit()">{% for c in levels %}<option value="{{ c }}" {{ 'selected' if c==sel }}>{{ 'Higher Education' if c==13 else 'Class ' ~ c }}</option>{% endfor %}</select></form></div>
+<div class="row g-3">{% for r in rows %}<div class="col-md-6"><div class="card p-3 h-100">
+ <div class="d-flex justify-content-between"><h5>{{ r.course.subject }}</h5>{% if r.quiz is not none %}<span class="badge bg-info">Quiz avg {{ r.quiz|round|int }}%</span>{% endif %}</div>
+ {% if r.enrolled %}<div class="progress mb-2" style="height:8px"><div class="progress-bar bg-success" style="width:{{ (r.progress*100)|round }}%"></div></div>{% endif %}
+ <ul class="list-unstyled small mb-2">{% for ch in r.chapters %}<li>{% if ch.done %}<i class="bi bi-check-circle-fill text-success"></i>{% else %}<i class="bi bi-circle text-muted"></i>{% endif %}
+   {% if r.enrolled %}<a href="{{ url_for('courses.lesson', lid=ch.lesson.id) }}">{{ ch.lesson.title }}</a>{% else %}{{ ch.lesson.title }}{% endif %}</li>{% endfor %}</ul>
+ {% if r.enrolled %}<a class="btn btn-sm btn-outline-primary align-self-start" href="{{ url_for('courses.course_detail', cid=r.course.id) }}">Open</a>
+ {% else %}<form method="post" action="{{ url_for('courses.enroll', cid=r.course.id) }}"><button class="btn btn-sm btn-primary">Enroll</button></form>{% endif %}
+</div></div>{% else %}<p class="text-muted">No courses for this class yet.</p>{% endfor %}</div>{% endblock %}

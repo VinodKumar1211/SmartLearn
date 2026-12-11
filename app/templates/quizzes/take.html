@@ -1,0 +1,32 @@
+{% extends 'base.html' %}{% block title %}{{ qz.title }}{% endblock %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-2"><h4>{{ qz.title }}</h4><span class="badge bg-dark fs-6" id="timer">--:--</span></div>
+{% if qz.kind == 'proctored' %}
+<div class="alert alert-warning" id="consent"><b>Proctored test.</b> Your webcam, microphone level, tab switches and copy/paste are monitored on your device and summarised for your teacher. Nothing is recorded as video.
+<div class="mt-2"><button class="btn btn-danger btn-sm" id="begin">I agree - start test</button> <a class="btn btn-secondary btn-sm" href="{{ url_for('assess.quizzes') }}">Cancel</a></div></div>
+<video id="cam" class="cam-preview d-none" autoplay muted playsinline></video>{% endif %}
+<form method="post" action="{{ url_for('assess.quiz_submit', qid=qz.id) }}" id="qform" class="{{ 'd-none' if qz.kind=='proctored' }}">
+<input type="hidden" name="seconds" id="seconds"><input type="hidden" name="session_key" value="{{ session_key }}"><input type="hidden" name="proctor_summary" id="psum">
+{% for q in qz.questions %}<div class="card p-3 mb-3 question" data-q="{{ q.id }}"><b>{{ loop.index }}. {{ q.text }}</b><div class="mt-2">{% for o in q.options %}
+<label class="opt"><input type="radio" name="q{{ q.id }}" value="{{ loop.index0 }}" hidden><span>{{ 'ABCD'[loop.index0] }}. {{ o }}</span></label>{% endfor %}</div></div>{% endfor %}
+<button class="btn btn-success" id="sub">Submit answers</button></form>{% endblock %}
+{% block scripts %}
+{% if qz.kind == 'proctored' %}
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.0.7/dist/blazeface.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script src="{{ url_for('static', filename='js/proctor.js') }}"></script>{% endif %}
+<script>
+const LIMIT={{ qz.time_limit_min }}*60;let left=LIMIT,started=false,t0=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function startTest(){started=true;t0=Date.now();document.getElementById('qform').classList.remove('d-none');
+ setInterval(()=>{left--;document.getElementById('timer').textContent=fmt(Math.max(left,0));if(left<=0)finish();},1000);}
+function finish(){document.getElementById('seconds').value=Math.round((Date.now()-t0)/1000);
+ if(window.Proctor)document.getElementById('psum').value=JSON.stringify(Proctor.summary(Math.round((Date.now()-t0)/1000)));
+ window.onbeforeunload=null;document.getElementById('qform').submit();}
+document.getElementById('qform').onsubmit=e=>{e.preventDefault();finish();};
+{% if qz.kind == 'proctored' %}
+document.getElementById('begin').onclick=async()=>{document.getElementById('begin').disabled=true;await Proctor.init({quizId:{{ qz.id }},session:'{{ session_key }}',video:document.getElementById('cam')});
+ document.getElementById('consent').classList.add('d-none');startTest();};
+{% else %}document.getElementById('timer').textContent=fmt(left);startTest();{% endif %}
+window.onbeforeunload=()=> started ? 'Test in progress' : null;
+</script>{% endblock %}

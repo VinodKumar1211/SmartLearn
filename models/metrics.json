@@ -1,0 +1,370 @@
+{
+  "dropout_detection": {
+    "results": {
+      "Logistic Regression": {
+        "accuracy": 0.7734,
+        "f1": 0.592,
+        "seconds": 0.2,
+        "roc_auc": 0.8651
+      },
+      "Decision Tree": {
+        "accuracy": 0.7503,
+        "f1": 0.5653,
+        "seconds": 0.4,
+        "roc_auc": 0.8436
+      },
+      "Random Forest": {
+        "accuracy": 0.792,
+        "f1": 0.5995,
+        "seconds": 15.7,
+        "roc_auc": 0.8598
+      },
+      "Gradient Boosting": {
+        "accuracy": 0.8435,
+        "f1": 0.5606,
+        "seconds": 13.7,
+        "roc_auc": 0.8639
+      },
+      "K-Nearest Neighbours": {
+        "accuracy": 0.8339,
+        "f1": 0.4838,
+        "seconds": 0.5,
+        "roc_auc": 0.8394
+      },
+      "Naive Bayes (Gaussian)": {
+        "accuracy": 0.779,
+        "f1": 0.5804,
+        "seconds": 0.1,
+        "roc_auc": 0.8442
+      },
+      "SVM (RBF)": {
+        "accuracy": 0.7698,
+        "f1": 0.5825,
+        "seconds": 10.0,
+        "roc_auc": 0.8387
+      },
+      "ANN (MLP)": {
+        "accuracy": 0.844,
+        "f1": 0.5549,
+        "seconds": 2.2,
+        "roc_auc": 0.8627
+      }
+    },
+    "best": "Logistic Regression",
+    "train_rows": 48000,
+    "test_rows": 12000
+  },
+  "pass_fail_prediction": {
+    "results": {
+      "Logistic Regression": {
+        "accuracy": 0.927,
+        "f1": 0.9583,
+        "seconds": 0.1,
+        "roc_auc": 0.9846
+      },
+      "Decision Tree": {
+        "accuracy": 0.9018,
+        "f1": 0.9431,
+        "seconds": 0.3,
+        "roc_auc": 0.9618
+      },
+      "Random Forest": {
+        "accuracy": 0.9339,
+        "f1": 0.9625,
+        "seconds": 11.0,
+        "roc_auc": 0.9817
+      },
+      "Gradient Boosting": {
+        "accuracy": 0.9585,
+        "f1": 0.9773,
+        "seconds": 14.2,
+        "roc_auc": 0.9836
+      },
+      "K-Nearest Neighbours": {
+        "accuracy": 0.9525,
+        "f1": 0.9743,
+        "seconds": 0.4,
+        "roc_auc": 0.9752
+      },
+      "Naive Bayes (Gaussian)": {
+        "accuracy": 0.8963,
+        "f1": 0.94,
+        "seconds": 0.1,
+        "roc_auc": 0.969
+      },
+      "SVM (RBF)": {
+        "accuracy": 0.9339,
+        "f1": 0.9626,
+        "seconds": 2.8,
+        "roc_auc": 0.9768
+      },
+      "ANN (MLP)": {
+        "accuracy": 0.9581,
+        "f1": 0.977,
+        "seconds": 2.8,
+        "roc_auc": 0.9837
+      }
+    },
+    "best": "Logistic Regression",
+    "train_rows": 48000,
+    "test_rows": 12000
+  },
+  "grade_prediction": {
+    "results": {
+      "Decision Tree": {
+        "accuracy": 0.7337,
+        "f1": 0.7331,
+        "seconds": 0.5
+      },
+      "Random Forest": {
+        "accuracy": 0.779,
+        "f1": 0.7785,
+        "seconds": 18.8
+      },
+      "ANN (MLP)": {
+        "accuracy": 0.7853,
+        "f1": 0.785,
+        "seconds": 4.1
+      },
+      "Logistic Regression": {
+        "accuracy": 0.7892,
+        "f1": 0.7891,
+        "seconds": 0.8
+      }
+    },
+    "best": "Logistic Regression",
+    "train_rows": 48000,
+    "test_rows": 12000
+  },
+  "score_regression": {
+    "results": {
+      "Linear Regression": {
+        "r2": 0.9218,
+        "mae": 3.25
+      },
+      "Ridge": {
+        "r2": 0.9218,
+        "mae": 3.25
+      },
+      "Random Forest": {
+        "r2": 0.9161,
+        "mae": 3.368
+      },
+      "Gradient Boosting": {
+        "r2": 0.9194,
+        "mae": 3.304
+      },
+      "ANN (MLP)": {
+        "r2": 0.9222,
+        "mae": 3.24
+      }
+    },
+    "best": "ANN (MLP)",
+    "train_rows": 48000,
+    "test_rows": 12000,
+    "feature_importance": {
+      "avg_quiz_score": 0.61,
+      "assignment_score": 0.1781,
+      "weekly_study_hours": 0.1018,
+      "study_consistency": 0.0326,
+      "late_submissions": 0.0283,
+      "attendance_pct": 0.0179,
+      "prior_gpa": 0.0092,
+      "lessons_completed_pct": 0.0056,
+      "avg_session_minutes": 0.004,
+      "videos_completed": 0.0028,
+      "logins_per_week": 0.0019,
+      "quiz_attempts": 0.0016,
+      "age": 0.0016,
+      "class_level": 0.0015,
+      "forum_posts": 0.0014,
+      "parent_involvement": 0.001,
+      "internet_quality": 0.0007
+    }
+  },
+  "clustering": {
+    "kmeans_silhouette": 0.1364,
+    "k_chosen": 4,
+    "cluster_names": {
+      "0": "Steady Learners",
+      "1": "Casual Explorers",
+      "2": "High Achievers",
+      "3": "At-Risk Learners"
+    },
+    "sizes": {
+      "Steady Learners": 11356,
+      "Casual Explorers": 13765,
+      "High Achievers": 18772,
+      "At-Risk Learners": 16107
+    },
+    "agglomerative_silhouette": 0.1063,
+    "dbscan_clusters": 2,
+    "pca_variance": [
+      0.321,
+      0.119
+    ]
+  },
+  "learning_style": {
+    "results": {
+      "Decision Tree": {
+        "accuracy": 0.907,
+        "f1": 0.9069,
+        "seconds": 0.2
+      },
+      "Random Forest": {
+        "accuracy": 0.9095,
+        "f1": 0.9094,
+        "seconds": 4.4
+      },
+      "Naive Bayes (Gaussian)": {
+        "accuracy": 0.9117,
+        "f1": 0.9118,
+        "seconds": 0.1
+      }
+    },
+    "best": "Naive Bayes (Gaussian)",
+    "train_rows": 48000,
+    "test_rows": 12000
+  },
+  "meta": {
+    "trained_at": "2026-12-09 09:11:47",
+    "seconds": 75.9,
+    "quick": false,
+    "dataset_rows": {
+      "students": 60000,
+      "learning_path": 40000,
+      "interactions": 156274,
+      "intents": 15540,
+      "sentiment": 30000,
+      "proctoring": 40000
+    }
+  },
+  "learning_path": {
+    "results": {
+      "Decision Tree": {
+        "accuracy": 0.7779,
+        "f1": 0.7787,
+        "seconds": 0.3
+      },
+      "Random Forest": {
+        "accuracy": 0.8323,
+        "f1": 0.8332,
+        "seconds": 7.2
+      },
+      "ANN (MLP 64-32)": {
+        "accuracy": 0.8534,
+        "f1": 0.8539,
+        "seconds": 1.4
+      },
+      "Logistic Regression": {
+        "accuracy": 0.8641,
+        "f1": 0.8643,
+        "seconds": 0.3
+      }
+    },
+    "best": "Logistic Regression",
+    "train_rows": 32000,
+    "test_rows": 8000
+  },
+  "recommender": {
+    "svd_k": 8,
+    "svd_rmse": 1.1465,
+    "baseline_rmse": 1.3556,
+    "like_prediction": {
+      "Decision Tree": {
+        "accuracy": 0.6437,
+        "roc_auc": 0.6874
+      },
+      "Random Forest": {
+        "accuracy": 0.648,
+        "roc_auc": 0.7032
+      }
+    },
+    "interactions": 156274,
+    "users": 8000,
+    "courses": 60
+  },
+  "intent_classification": {
+    "results": {
+      "TF-IDF + Linear SVM": {
+        "accuracy": 0.9926,
+        "f1": 0.9926
+      },
+      "TF-IDF + Logistic Regression": {
+        "accuracy": 0.9923,
+        "f1": 0.9923
+      },
+      "TF-IDF + Naive Bayes": {
+        "accuracy": 0.992,
+        "f1": 0.992
+      },
+      "Char n-gram TF-IDF + Logistic": {
+        "accuracy": 0.9994,
+        "f1": 0.9994
+      }
+    },
+    "best": "Char n-gram TF-IDF + Logistic (deployed)",
+    "n_intents": 28,
+    "rows": 15540
+  },
+  "sentiment": {
+    "results": {
+      "TF-IDF + Naive Bayes": {
+        "accuracy": 0.9597,
+        "f1": 0.9597
+      },
+      "TF-IDF + Logistic Regression": {
+        "accuracy": 0.9752,
+        "f1": 0.9752
+      },
+      "TF-IDF + Linear SVM": {
+        "accuracy": 0.9748,
+        "f1": 0.9748
+      },
+      "TF-IDF + Random Forest": {
+        "accuracy": 0.9462,
+        "f1": 0.9462
+      }
+    },
+    "best": "TF-IDF + Logistic Regression (deployed)",
+    "rows": 30000
+  },
+  "proctoring": {
+    "results": {
+      "Decision Tree": {
+        "accuracy": 0.9556,
+        "f1": 0.9548,
+        "seconds": 0.2
+      },
+      "Random Forest": {
+        "accuracy": 0.983,
+        "f1": 0.9828,
+        "seconds": 7.1
+      },
+      "Gradient Boosting": {
+        "accuracy": 0.9861,
+        "f1": 0.986,
+        "seconds": 17.7
+      },
+      "SVM (RBF)": {
+        "accuracy": 0.9872,
+        "f1": 0.9872,
+        "seconds": 1.0
+      },
+      "ANN (MLP)": {
+        "accuracy": 0.9864,
+        "f1": 0.9864,
+        "seconds": 1.1
+      }
+    },
+    "best": "SVM (RBF)",
+    "train_rows": 32000,
+    "test_rows": 8000
+  },
+  "proctoring_anomaly": {
+    "method": "IsolationForest (trained on normal sessions only)",
+    "flagged_normal": 0.12,
+    "flagged_suspicious": 0.9768,
+    "flagged_cheating": 1.0
+  }
+}

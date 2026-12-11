@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}Progress{% endblock %}{% block content %}
+<h3>Progress tracking</h3>
+<div class="row g-3 mb-3"><div class="col-6 col-md-3"><div class="card stat-card p-3"><div class="num">{{ total_hours }}h</div>Total learning time</div></div>
+<div class="col-6 col-md-3"><div class="card stat-card p-3"><div class="num">{{ f.logins_per_week }}</div>Logins this week</div></div>
+<div class="col-6 col-md-3"><div class="card stat-card p-3"><div class="num">{{ (f.study_consistency*100)|round|int }}%</div>Consistency (14 days)</div></div>
+<div class="col-6 col-md-3"><div class="card stat-card p-3"><div class="num">{{ ((retention*100)|round|int ~ '%') if retention is not none else 'n/a' }}</div>Retention rate</div></div></div>
+<div class="row g-3"><div class="col-lg-6"><div class="card p-3"><h6>Subject mastery (quiz average %)</h6><div style="height:240px"><canvas id="m"></canvas></div></div></div>
+<div class="col-lg-6"><div class="card p-3"><h6>Weekly study hours</h6><div style="height:240px"><canvas id="w"></canvas></div></div></div>
+<div class="col-lg-6"><div class="card p-3"><h6>Time by subject (hours)</h6><div style="height:240px"><canvas id="t"></canvas></div></div></div>
+<div class="col-lg-6"><div class="card p-3"><h6><i class="bi bi-lightbulb"></i> Improvement suggestions</h6><ul>{% for t in tips %}<li>{{ t }}</li>{% endfor %}</ul>
+<p class="small text-muted mb-0">Predicted final score {{ pred.predicted_score|round|int }}% · pass probability {{ (pred.pass_probability*100)|round|int }}% · dropout risk <b class="risk-{{ pred.risk_level }}">{{ pred.risk_level }}</b></p></div></div></div>
+<div class="card p-3 mt-3"><h6>Recent quiz attempts</h6><table class="table table-sm mb-0"><tbody>{% for a in attempts %}<tr><td>{{ a.quiz.title }}</td><td>{{ a.score|round|int }}%</td><td>{{ a.created_at|dt }}</td><td><a href="{{ url_for('assess.quiz_result', aid=a.id) }}">review</a></td></tr>{% else %}<tr><td class="text-muted">No attempts yet.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
+{% block scripts %}<script>
+chart('m','bar',{{ mastery.keys()|list|tojson }},[{label:'Avg %',data:{{ mastery.values()|map(attribute=0)|list|tojson }},backgroundColor:'#1cc88a'}],{indexAxis:'y',scales:{x:{min:0,max:100}}});
+chart('w','line',['-7w','-6w','-5w','-4w','-3w','-2w','-1w','This'],[{label:'Hours',data:{{ weekly|tojson }},borderColor:'#4e73df',tension:.3}]);
+chart('t','doughnut',{{ time_by_subject.keys()|list|tojson }},[{data:{{ time_by_subject.values()|list|tojson }},backgroundColor:['#4e73df','#1cc88a','#f6c23e','#e74a3b','#36b9cc','#6f42c1']}],{plugins:{legend:{display:true}}});
+</script>{% endblock %}

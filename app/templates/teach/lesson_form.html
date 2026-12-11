@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}<h3>{{ 'Edit' if l else 'Add' }} lesson · {{ c.title }}</h3>
+<form method="post" enctype="multipart/form-data" class="card p-3"><input class="form-control mb-2" name="title" placeholder="Lesson title" required value="{{ l.title if l }}">
+<textarea class="form-control mb-2" name="content" rows="12" placeholder="Content (Markdown supported)">{{ l.content if l }}</textarea>
+<div class="row g-2 mb-2"><div class="col-md-6"><input class="form-control" name="video_url" placeholder="YouTube / video URL" value="{{ l.video_url or '' if l }}"></div>
+<div class="col-md-3"><input class="form-control" type="number" name="duration_min" value="{{ l.duration_min if l else 15 }}" title="Minutes"></div>
+<div class="col-md-3"><select class="form-select" name="difficulty">{% for i,n in [(1,'Easy'),(2,'Medium'),(3,'Hard')] %}<option value="{{ i }}" {{ 'selected' if l and l.difficulty==i }}>{{ n }}</option>{% endfor %}</select></div></div>
+<label class="small">PDF attachment</label><input class="form-control mb-3" type="file" name="pdf" accept=".pdf"><button class="btn btn-primary align-self-start">Save lesson</button></form>{% endblock %}

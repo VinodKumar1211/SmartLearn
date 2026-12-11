@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block title %}Learning Path{% endblock %}{% block content %}
+<h3>AI Learning Path</h3>
+<div class="alert alert-{{ color }}"><h5 class="mb-1"><i class="bi bi-signpost-split"></i> Next step: {{ title }}</h5>{{ text }}
+<div class="small mt-2">Model confidence: {% for k,v in nxt.probabilities.items() %}<span class="badge bg-light text-dark border">{{ k.replace('_',' ') }} {{ (v*100)|round|int }}%</span> {% endfor %}</div></div>
+<div class="row g-3"><div class="col-lg-7">
+ <div class="card p-3 mb-3"><h6>Your personalised lesson sequence</h6><ol class="mb-0">{% for l in steps %}<li><a href="{{ url_for('courses.lesson', lid=l.id) }}">{{ l.title }}</a> <small class="text-muted">· {{ l.course.subject }} · {{ ['','easy','medium','hard'][l.difficulty] }}</small></li>{% else %}<li class="text-muted list-unstyled">Enrol in courses to generate a path.</li>{% endfor %}</ol></div>
+ <div class="card p-3 mb-3" id="planner"><div class="d-flex justify-content-between"><h6>Curriculum planner</h6>
+  <form method="post" action="{{ url_for('learning.planner_generate') }}"><button class="btn btn-sm btn-primary"><i class="bi bi-magic"></i> Generate 7-day AI plan</button></form></div>
+  <form method="post" action="{{ url_for('learning.planner_add') }}" class="row g-2 my-2"><div class="col-md-5"><input class="form-control form-control-sm" name="title" placeholder="Study task" required></div>
+  <div class="col-md-3"><input class="form-control form-control-sm" type="date" name="day" value="{{ today.isoformat() }}"></div><div class="col-md-2"><input class="form-control form-control-sm" type="number" name="minutes" value="30"></div><div class="col-md-2"><button class="btn btn-sm btn-secondary w-100">Add</button></div></form>
+  <ul class="list-group">{% for it in plan %}<li class="list-group-item d-flex justify-content-between align-items-center {{ 'text-decoration-line-through text-muted' if it.done }}">
+   <span><form class="d-inline" method="post" action="{{ url_for('learning.planner_toggle', iid=it.id) }}"><button class="btn btn-sm p-0 border-0"><i class="bi {{ 'bi-check-square-fill text-success' if it.done else 'bi-square' }}"></i></button></form>
+   {{ it.title }} <small class="text-muted">{{ it.day.strftime('%a %d %b') }} · {{ it.minutes }}m</small> {% if it.source=='ai' %}<span class="badge bg-info">AI</span>{% endif %}</span>
+   <form method="post" action="{{ url_for('learning.planner_delete', iid=it.id) }}"><button class="btn btn-sm btn-link text-danger p-0">remove</button></form></li>{% else %}<li class="list-group-item text-muted">No planned tasks.</li>{% endfor %}</ul></div>
+</div><div class="col-lg-5">
+ <div class="card p-3 mb-3"><h6>Recommended courses</h6>{% for r in recs %}<a class="d-block mb-2 text-decoration-none" href="{{ url_for('courses.course_detail', cid=r.course.id) }}"><b>{{ r.course.title }}</b><br><small class="text-muted">{{ r.reason }} · match {{ (r.score*100)|round|int }}</small></a>{% endfor %}
+ <small class="text-muted">Hybrid model: SVD collaborative filtering + Random Forest + TF-IDF content similarity.</small></div>
+ <div class="card p-3"><h6>Your learner profile</h6><p class="mb-1">Group: <b>{{ pred.cluster }}</b></p><p class="mb-1">Learning style: <b>{{ pred.learning_style }}</b></p>
+ <p class="small text-muted mb-0">{{ {'visual':'Prefers videos and diagrams.','auditory':'Learns well by listening - try the Listen button and AI tutor voice.','reading':'Prefers notes and text - use PDFs and summaries.','kinesthetic':'Learns by doing - lean on practice quizzes.'}[pred.learning_style] }}</p></div>
+</div></div>{% endblock %}

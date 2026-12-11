@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block title %}Course editor{% endblock %}{% block content %}
+<h3>{{ 'Edit' if c else 'New' }} course</h3>
+<form method="post" class="card p-3 mb-3"><div class="row g-2">
+<div class="col-md-8"><input class="form-control" name="title" placeholder="Title" required value="{{ c.title if c }}"></div>
+<div class="col-md-4"><input class="form-control" name="subject" placeholder="Subject (e.g. Mathematics)" value="{{ c.subject if c }}"></div>
+<div class="col-md-3"><select class="form-select" name="class_level">{% for i in range(0,14) %}<option value="{{ i }}" {{ 'selected' if c and c.class_level==i }}>{{ 'All / skills' if i==0 else 'Higher Ed' if i==13 else 'Class '~i }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><select class="form-select" name="category">{% for x in ['Academics','Skills'] %}<option {{ 'selected' if c and c.category==x }}>{{ x }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><select class="form-select" name="level">{% for x in ['Beginner','Intermediate','Advanced'] %}<option {{ 'selected' if c and c.level==x }}>{{ x }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><input class="form-control" name="tags" placeholder="tags, comma separated" value="{{ c.tags if c }}"></div>
+<div class="col-12"><textarea class="form-control" name="description" rows="3" placeholder="Description">{{ c.description if c }}</textarea></div></div>
+<button class="btn btn-primary mt-3 align-self-start">Save</button></form>
+{% if c %}
+<div class="d-flex justify-content-between"><h5>Lessons</h5><a class="btn btn-sm btn-primary" href="{{ url_for('courses.lesson_form', cid=c.id) }}">+ Add lesson</a></div>
+<ul class="list-group mb-3">{% for l in c.lessons %}<li class="list-group-item d-flex justify-content-between">{{ l.order }}. {{ l.title }}<span><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('courses.lesson_form', lid=l.id) }}">Edit</a>
+<form class="d-inline" method="post" action="{{ url_for('courses.lesson_delete', lid=l.id) }}" onsubmit="return confirm('Delete lesson?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form></span></li>{% endfor %}</ul>
+<h5>Quizzes & tests</h5>
+<ul class="list-group mb-3">{% for q in quizzes %}<li class="list-group-item d-flex justify-content-between"><span>{{ q.title }} <span class="badge bg-secondary">{{ q.kind }}</span> ({{ q.questions|length }} Qs)</span><a href="{{ url_for('courses.quiz_edit', qid=q.id) }}">Edit</a></li>{% endfor %}</ul>
+<form method="post" action="{{ url_for('courses.quiz_new') }}" class="card p-3 mb-3"><input type="hidden" name="course_id" value="{{ c.id }}"><h6>Create quiz / test</h6><div class="row g-2">
+<div class="col-md-4"><input class="form-control" name="title" placeholder="Title"></div>
+<div class="col-md-2"><select class="form-select" name="kind"><option value="practice">Practice</option><option value="proctored">Proctored</option></select></div>
+<div class="col-md-2"><input class="form-control" type="number" name="time_limit_min" value="10" min="1" title="Minutes"></div>
+<div class="col-md-2"><input class="form-control" type="number" name="auto_count" value="8" min="0" title="Auto-fill from question bank"></div>
+<div class="col-md-2"><select class="form-select" name="difficulty"><option value="">Any level</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option></select></div></div>
+<small class="text-muted mt-1">"Auto-fill" pulls that many questions from the question bank for this subject/class (0 = add manually).</small><button class="btn btn-secondary mt-2 align-self-start">Create</button></form>
+<form method="post" action="{{ url_for('courses.course_delete', cid=c.id) }}" onsubmit="return confirm('Delete this whole course?')"><button class="btn btn-outline-danger btn-sm">Delete course</button></form>{% endif %}{% endblock %}

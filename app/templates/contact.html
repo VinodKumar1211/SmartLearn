@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Contact{% endblock %}{% block content %}
+<h2>Contact us</h2><form method="post" class="card p-3" style="max-width:600px">
+<input class="form-control mb-2" name="name" placeholder="Your name" required value="{{ current_user.name if current_user.is_authenticated }}">
+<input class="form-control mb-2" type="email" name="email" placeholder="Email" required value="{{ current_user.email if current_user.is_authenticated }}">
+<input class="form-control mb-2" name="subject" placeholder="Subject" required>
+<textarea class="form-control mb-2" name="message" rows="5" placeholder="Message" required></textarea><button class="btn btn-primary">Send</button></form>{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block title %}Settings{% endblock %}{% block content %}
+<h3>Settings</h3><div class="row g-3">
+<div class="col-lg-6"><form method="post" class="card p-3 mb-3"><input type="hidden" name="section" value="profile"><h6>Profile</h6>
+<input class="form-control mb-2" name="name" value="{{ current_user.name }}" required><input class="form-control mb-2" type="email" name="email" value="{{ current_user.email }}" required>
+<textarea class="form-control mb-2" name="bio" rows="2" placeholder="About you">{{ current_user.bio }}</textarea>
+{% if current_user.role=='student' %}<select class="form-select mb-2" name="class_level">{% for c in range(1,14) %}<option value="{{ c }}" {{ 'selected' if c==current_user.class_level }}>{{ 'Higher Education' if c==13 else 'Class '~c }}</option>{% endfor %}</select>
+<p class="small text-muted">Student code (share with parents): <b>{{ current_user.student_code }}</b></p>{% endif %}
+<div class="mb-2">{% for c in colors %}<label class="me-1"><input type="radio" name="avatar_color" value="{{ c }}" {{ 'checked' if c==current_user.avatar_color }} hidden><span class="avatar" style="background:{{ c }};cursor:pointer;{{ 'outline:3px solid #000' if c==current_user.avatar_color }}">{{ current_user.name[0] }}</span></label>{% endfor %}</div>
+<button class="btn btn-primary align-self-start">Save profile</button></form>
+<form method="post" class="card p-3"><input type="hidden" name="section" value="password"><h6>Change password</h6><input class="form-control mb-2" type="password" name="old" placeholder="Current password"><input class="form-control mb-2" type="password" name="new" placeholder="New password"><input class="form-control mb-2" type="password" name="new2" placeholder="Confirm"><button class="btn btn-secondary align-self-start">Update</button></form></div>
+<div class="col-lg-6"><form method="post" class="card p-3 mb-3"><input type="hidden" name="section" value="accessibility"><h6>Accessibility & language</h6>
+<div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" name="dark_mode" id="dm" {{ 'checked' if current_user.dark_mode }}><label for="dm" class="form-check-label">Dark mode</label></div>
+<div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" name="dyslexia_font" id="df" {{ 'checked' if current_user.dyslexia_font }}><label for="df" class="form-check-label">Dyslexia-friendly font</label></div>
+<label class="small">Text size: <span id="fs">{{ current_user.font_scale }}</span>%</label><input type="range" class="form-range" name="font_scale" min="80" max="160" step="10" value="{{ current_user.font_scale }}" oninput="fs.textContent=this.value">
+<label class="small">Language (menus & read-aloud)</label><select class="form-select mb-2" name="language">{% for k,v in langs.items() %}<option value="{{ k }}" {{ 'selected' if k==current_user.language }}>{{ v }}</option>{% endfor %}</select><button class="btn btn-primary align-self-start">Save</button></form>
+<form method="post" class="card p-3"><input type="hidden" name="section" value="notifications"><h6>Notifications</h6>
+<div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" name="notify_inapp" id="ni" {{ 'checked' if current_user.notify_inapp }}><label for="ni" class="form-check-label">In-app notifications</label></div>
+<div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" name="notify_email" id="ne" {{ 'checked' if current_user.notify_email }}><label for="ne" class="form-check-label">Email notifications</label></div><button class="btn btn-secondary align-self-start">Save</button></form></div></div>{% endblock %}

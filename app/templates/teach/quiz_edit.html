@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}<h3>{{ qz.title }} <span class="badge bg-secondary">{{ qz.kind }}</span></h3>
+<ol class="list-group list-group-numbered mb-3">{% for q in qz.questions %}<li class="list-group-item d-flex justify-content-between"><div>{{ q.text }}<div class="small text-muted">{% for o in q.options %}{{ 'abcd'[loop.index0] }}) {{ o }}{{ ' ✓' if loop.index0==q.answer_index }} &nbsp;{% endfor %}</div></div>
+<form method="post" action="{{ url_for('courses.question_delete', qid=q.id) }}"><button class="btn btn-sm btn-outline-danger">×</button></form></li>{% else %}<li class="list-group-item text-muted">No questions yet.</li>{% endfor %}</ol>
+<form method="post" class="card p-3"><h6>Add question</h6><textarea class="form-control mb-2" name="text" rows="2" placeholder="Question" required></textarea>
+<div class="row g-2">{% for i in range(4) %}<div class="col-md-6"><input class="form-control" name="opt{{ i }}" placeholder="Option {{ 'ABCD'[i] }}" required></div>{% endfor %}</div>
+<div class="row g-2 mt-1"><div class="col-md-3"><select class="form-select" name="answer">{% for i in range(4) %}<option value="{{ i }}">Correct: {{ 'ABCD'[i] }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><select class="form-select" name="difficulty"><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option></select></div>
+<div class="col-md-6"><input class="form-control" name="explanation" placeholder="Explanation (shown after the quiz)"></div></div><button class="btn btn-primary mt-2 align-self-start">Add</button></form>{% endblock %}

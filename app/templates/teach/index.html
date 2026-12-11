@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}My Courses{% endblock %}{% block content %}
+<div class="d-flex justify-content-between mb-3"><h3>{{ 'All courses' if current_user.is_admin else 'My courses' }}</h3><a class="btn btn-primary" href="{{ url_for('courses.course_new') }}"><i class="bi bi-plus-lg"></i> New course</a></div>
+{% if courses %}<form method="post" action="{{ url_for('portal.announce') }}" class="card p-3 mb-3"><h6>Send announcement (students + parents)</h6><div class="row g-2">
+<div class="col-md-4"><select class="form-select" name="course_id">{% for c in courses %}<option value="{{ c.id }}">{{ c.title }}</option>{% endfor %}</select></div>
+<div class="col-md-6"><input class="form-control" name="text" placeholder="Message" required></div><div class="col-md-2"><button class="btn btn-secondary w-100">Send</button></div></div></form>{% endif %}
+<div class="table-responsive"><table class="table"><thead><tr><th>Title</th><th>Class</th><th>Lessons</th><th>Students</th><th></th></tr></thead><tbody>
+{% for c in courses %}<tr><td><a href="{{ url_for('courses.course_edit', cid=c.id) }}">{{ c.title }}</a></td><td>{{ c.class_level or 'All' }}</td><td>{{ stats[c.id].lessons }}</td><td>{{ stats[c.id].students }}</td>
+<td><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('courses.course_detail', cid=c.id) }}">View</a></td></tr>{% else %}<tr><td colspan="5" class="text-muted">No courses yet.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

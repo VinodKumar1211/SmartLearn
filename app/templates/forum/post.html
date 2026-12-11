@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}{{ p.title }}{% endblock %}{% block content %}
+<a class="small" href="{{ url_for('forum.group', gid=p.group_id) if p.group_id else url_for('forum.index') }}">‹ Back</a>
+<div class="card p-3 my-2"><div class="d-flex justify-content-between"><h4>{{ p.title }}</h4><form method="post" action="{{ url_for('forum.upvote', pid=p.id) }}"><button class="btn btn-sm btn-outline-primary">▲ {{ p.upvotes }}</button></form></div>
+<p style="white-space:pre-wrap">{{ p.body }}</p><small class="text-muted">{{ p.user.name }} · {{ p.created_at|dt }} · {{ p.topic }}</small></div>
+<h6>{{ p.replies|length }} answers</h6>{% for r in p.replies %}<div class="card p-3 mb-2 {{ 'border-success' if r.is_answer }}"><p style="white-space:pre-wrap" class="mb-1">{{ r.body }}</p>
+<div class="d-flex justify-content-between small text-muted"><span>{{ r.user.name }}{% if r.user.is_teacher %} <span class="badge bg-primary">teacher</span>{% endif %} · {{ r.created_at|dt }} {% if r.is_answer %}<span class="badge bg-success">✓ Solution</span>{% endif %}</span>
+<span><form class="d-inline" method="post" action="{{ url_for('forum.upvote', pid=r.id) }}"><button class="btn btn-sm btn-link p-0">▲ {{ r.upvotes }}</button></form>
+{% if p.user_id==current_user.id or current_user.is_teacher %}<form class="d-inline" method="post" action="{{ url_for('forum.accept', pid=r.id) }}"><button class="btn btn-sm btn-link p-0">mark solution</button></form>{% endif %}</span></div></div>{% endfor %}
+<form method="post" class="mt-3" id="bottom"><textarea class="form-control mb-2" name="body" rows="3" placeholder="Write an answer…" required></textarea><button class="btn btn-primary">Post answer (+5 pts)</button></form>{% endblock %}

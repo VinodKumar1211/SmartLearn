@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Result{% endblock %}{% block content %}
+<h3>{{ att.quiz.title }}</h3>
+<div class="row g-3 mb-3"><div class="col-md-4"><div class="card stat-card p-3"><div class="num">{{ att.score|round|int }}%</div>{{ att.correct }}/{{ att.total }} correct</div></div>
+<div class="col-md-4"><div class="card stat-card p-3"><div class="num">{{ att.seconds_taken }}s</div>Time taken</div></div>
+{% if att.quiz.kind=='proctored' %}<div class="col-md-4"><div class="card stat-card p-3" style="border-color:{{ '#1cc88a' if att.integrity_label=='normal' else '#e74a3b' }}"><div class="num text-capitalize">{{ att.integrity_label }}</div>Integrity (risk {{ (att.integrity_score*100)|round|int }}%)</div></div>{% endif %}</div>
+{% for q in att.quiz.questions %}{% set a = answers.get(q.id|string) %}<div class="card p-3 mb-2 border-{{ 'success' if a==q.answer_index else 'danger' }}"><b>{{ loop.index }}. {{ q.text }}</b>
+<div class="small mt-1">Your answer: {{ q.options[a] if a is not none else 'not answered' }} {{ '✓' if a==q.answer_index else '✗' }}{% if a!=q.answer_index %} · Correct: <b>{{ q.options[q.answer_index] }}</b>{% endif %}</div>{% if q.explanation %}<div class="small text-muted">💡 {{ q.explanation }}</div>{% endif %}</div>{% endfor %}
+{% if ev %}<div class="card p-3 mt-3"><h6>Monitoring events</h6>{% for e in ev %}<div class="small">{{ e.created_at|dt('%H:%M:%S') }} · {{ e.kind }} {{ e.detail }}</div>{% endfor %}</div>{% endif %}
+<a class="btn btn-primary mt-3" href="{{ url_for('assess.quizzes') }}">Back to quizzes</a>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}Analytics{% endblock %}{% block content %}
+<h3>Class analytics <small class="text-muted fs-6">powered by the trained ML models</small></h3>
+<div class="row g-3 mb-3"><div class="col-md-6"><div class="card p-3"><h6>Learner profiles (K-Means)</h6><div style="height:220px"><canvas id="c1"></canvas></div></div></div>
+<div class="col-md-6"><div class="card p-3"><h6>Feedback sentiment (NLP)</h6><div style="height:220px"><canvas id="c2"></canvas></div></div></div></div>
+<div class="card p-3 mb-3"><h6>Students ranked by dropout risk</h6><div class="table-responsive"><table class="table table-sm align-middle"><thead><tr><th>Student</th><th>Class</th><th>Quiz avg</th><th>Course progress</th><th>Predicted score</th><th>Pass prob.</th><th>Dropout risk</th><th>Profile</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.user.name }}</td><td>{{ r.user.class_level }}</td><td>{{ r.avg|round|int if r.avg is not none else '-' }}</td><td>{{ (r.progress*100)|round|int }}%</td><td>{{ r.pred.predicted_score|round|int }}</td><td>{{ (r.pred.pass_probability*100)|round|int }}%</td>
+<td><b class="risk-{{ r.pred.risk_level }}">{{ r.pred.risk_level }}</b> ({{ (r.pred.dropout_risk*100)|round|int }}%)</td><td>{{ r.pred.cluster }}</td></tr>{% else %}<tr><td colspan="8" class="text-muted">No enrolled students yet.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card p-3"><h6>Recent lesson feedback</h6>{% for f in comments %}<div class="border-bottom py-1 small"><b>{{ f.lesson.title }}</b> · {{ f.rating }}★ · <span class="badge bg-{{ 'success' if f.sentiment=='positive' else 'danger' if f.sentiment=='negative' else 'secondary' }}">{{ f.sentiment }}</span> {{ f.comment }}</div>{% else %}<span class="text-muted">No feedback yet.</span>{% endfor %}</div>{% endblock %}
+{% block scripts %}<script>
+chart('c1','doughnut',{{ clusters.keys()|list|tojson }},[{data:{{ clusters.values()|list|tojson }},backgroundColor:['#4e73df','#1cc88a','#f6c23e','#e74a3b']}],{plugins:{legend:{display:true}}});
+chart('c2','pie',{{ fb.keys()|list|tojson }},[{data:{{ fb.values()|list|tojson }},backgroundColor:['#1cc88a','#e74a3b','#858796']}],{plugins:{legend:{display:true}}});
+</script>{% endblock %}

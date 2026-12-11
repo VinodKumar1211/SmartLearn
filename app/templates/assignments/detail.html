@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}{{ a.title }}{% endblock %}{% block content %}
+<h3>{{ a.title }}</h3><p class="text-muted">{{ a.course.title }} · {{ a.max_marks }} marks · Due {{ a.due_date|dt }}</p><div class="card p-3 mb-3">{{ a.description|md }}</div>
+{% if current_user.is_teacher %}<a class="btn btn-primary" href="{{ url_for('assess.submissions', aid=a.id) }}">View submissions</a>
+{% elif sub %}<div class="card p-3"><h6>Your submission <small class="text-muted">{{ sub.submitted_at|dt }}</small></h6><p style="white-space:pre-wrap">{{ sub.text }}</p>
+{% if sub.file_name %}<a href="{{ url_for('assess.submission_file', sid=sub.id) }}">Attached file</a>{% endif %}
+<p class="mb-1">Plagiarism similarity: <span class="badge bg-{{ 'danger' if sub.plagiarism_pct>60 else 'warning' if sub.plagiarism_pct>30 else 'success' }}">{{ sub.plagiarism_pct|round|int }}%</span></p>
+{% if sub.marks is not none %}<div class="alert alert-success mb-0"><b>Marks: {{ sub.marks|round(1) }}/{{ a.max_marks }}</b><br>{{ sub.feedback }}</div>{% else %}<div class="alert alert-secondary mb-0">Waiting for your teacher to grade.</div>{% endif %}</div>
+{% else %}<form method="post" enctype="multipart/form-data" class="card p-3"><textarea class="form-control mb-2" name="text" rows="8" placeholder="Write your answer / notes…"></textarea>
+<input class="form-control mb-2" type="file" name="file"><button class="btn btn-primary align-self-start">Submit</button><small class="text-muted mt-1">Your text is checked for plagiarism against classmates' work and course material.</small></form>{% endif %}{% endblock %}

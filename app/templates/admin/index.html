@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}Admin{% endblock %}{% block content %}
+<h3>Admin dashboard</h3><div class="row g-3 mb-3">{% for k,l in [('users','Users'),('courses','Courses'),('enrollments','Enrollments'),('active','Active (7d)'),('attempts','Quiz attempts'),('ai_chats','AI chats'),('submissions','Submissions'),('flagged','Flagged tests')] %}
+<div class="col-6 col-md-3"><div class="card stat-card p-3"><div class="num">{{ stats[k] }}</div>{{ l }}</div></div>{% endfor %}</div>
+<div class="row g-3"><div class="col-lg-6"><div class="card p-3"><h6>Daily logins</h6><div style="height:220px"><canvas id="a"></canvas></div></div></div>
+<div class="col-lg-3"><div class="card p-3"><h6>Users by role</h6><div style="height:220px"><canvas id="b"></canvas></div></div></div>
+<div class="col-lg-3"><div class="card p-3"><h6>Feedback sentiment</h6><div style="height:220px"><canvas id="c"></canvas></div></div></div>
+<div class="col-lg-6"><div class="card p-3"><h6>Top chatbot intents</h6><div style="height:220px"><canvas id="d"></canvas></div></div></div>
+<div class="col-lg-6"><div class="card p-3"><h6>Flagged proctored attempts</h6>{% for a in flagged %}<div class="small border-bottom py-1"><a href="{{ url_for('assess.quiz_result', aid=a.id) }}">{{ a.user.name }} · {{ a.quiz.title[:35] }}</a> <span class="badge bg-{{ 'danger' if a.integrity_label=='cheating' else 'warning text-dark' }}">{{ a.integrity_label }}</span></div>{% else %}<span class="text-muted small">None 🎉</span>{% endfor %}</div></div></div>{% endblock %}
+{% block scripts %}<script>
+chart('a','line',{{ days|tojson }},[{label:'Logins',data:{{ logins|tojson }},borderColor:'#4e73df',tension:.3}]);
+chart('b','doughnut',{{ roles.keys()|list|tojson }},[{data:{{ roles.values()|list|tojson }},backgroundColor:['#4e73df','#1cc88a','#f6c23e','#e74a3b']}],{plugins:{legend:{display:true}}});
+chart('c','pie',{{ sent.keys()|list|tojson }},[{data:{{ sent.values()|list|tojson }},backgroundColor:['#1cc88a','#e74a3b','#858796']}],{plugins:{legend:{display:true}}});
+chart('d','bar',{{ intents|map(attribute=0)|list|tojson }},[{label:'Count',data:{{ intents|map(attribute=1)|list|tojson }},backgroundColor:'#36b9cc'}],{indexAxis:'y'});
+</script>{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}{% block title %}{{ lc.title }}{% endblock %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-2"><h4>{{ lc.title }} <span class="badge bg-{{ 'danger' if lc.status=='live' else 'secondary' }}" id="st">{{ lc.status|upper }}</span></h4>
+{% if manage %}<form method="post" action="{{ url_for('live.status', lid=lc.id) }}" class="d-flex gap-2"><input class="form-control form-control-sm" name="recording_url" placeholder="Recording URL (optional)" value="{{ lc.recording_url or '' }}">
+<button class="btn btn-sm btn-danger" name="status" value="live">Go live</button><button class="btn btn-sm btn-secondary" name="status" value="ended">End</button></form>{% endif %}</div>
+<div class="row g-3"><div class="col-lg-8">
+ <div class="ratio ratio-16x9 mb-3"><iframe allow="camera; microphone; fullscreen; display-capture" src="https://meet.jit.si/{{ lc.room }}#config.prejoinPageEnabled=false&userInfo.displayName={{ current_user.name|urlencode }}" title="Live video"></iframe></div>
+ <div class="card p-3"><div class="d-flex justify-content-between mb-2"><h6 class="mb-0">Whiteboard</h6>{% if manage %}<span><input type="color" id="col" value="#1d4ed8"> <input type="range" id="size" min="1" max="12" value="3"> <button class="btn btn-sm btn-outline-danger" id="clr">Clear</button></span>{% else %}<small class="text-muted">View only</small>{% endif %}</div>
+ <canvas id="wb" width="1000" height="560"></canvas></div></div>
+<div class="col-lg-4">
+ <div class="card p-3 mb-3"><div class="d-flex justify-content-between"><h6>Class chat</h6>{% if not manage %}<button class="btn btn-sm btn-outline-warning" id="hand">✋ Raise hand</button>{% endif %}</div>
+  <div id="chat" class="border rounded p-2 mb-2" style="height:200px;overflow:auto;font-size:.9rem"></div><form id="cf" class="d-flex gap-1"><input class="form-control form-control-sm" id="cm" placeholder="Message" autocomplete="off"><button class="btn btn-sm btn-primary">Send</button></form></div>
+ <div class="card p-3 mb-3"><h6>✋ Raised hands</h6><div id="hands" class="small text-muted">None</div></div>
+ <div class="card p-3"><h6>Live poll</h6><div id="poll" class="small text-muted">No active poll.</div>
+ {% if manage %}<hr><input class="form-control form-control-sm mb-1" id="pq" placeholder="Question"><input class="form-control form-control-sm mb-1" id="po" placeholder="Options, comma separated"><button class="btn btn-sm btn-secondary" id="pn">Start poll</button>{% endif %}</div></div></div>{% endblock %}
+{% block scripts %}<script>
+const LID={{ lc.id }},MANAGE={{ 'true' if manage else 'false' }},ME={{ current_user.id }};let last=0;
+const cv=document.getElementById('wb'),cx=cv.getContext('2d');cx.lineCap='round';cx.lineJoin='round';
+function drawStroke(s){cx.strokeStyle=s.color;cx.lineWidth=s.size;cx.beginPath();s.pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));if(s.pts.length===1)cx.lineTo(s.pts[0][0]+.1,s.pts[0][1]);cx.stroke();}
+if(MANAGE){let d=false,pts=[];const pos=e=>{const r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)*cv.width/r.width),Math.round((e.clientY-r.top)*cv.height/r.height)];};
+ const flush=()=>{if(pts.length){const s={pts:pts,color:document.getElementById('col').value,size:+document.getElementById('size').value};drawStroke(s);post('/api/live/'+LID+'/event',{kind:'stroke',data:s});pts=[pts[pts.length-1]];}};
+ cv.onpointerdown=e=>{d=true;pts=[pos(e)];};cv.onpointermove=e=>{if(d){pts.push(pos(e));if(pts.length>8)flush();}};window.onpointerup=()=>{if(d){d=false;flush();pts=[];}};
+ document.getElementById('clr').onclick=()=>post('/api/live/'+LID+'/event',{kind:'clear',data:''});
+ document.getElementById('pn').onclick=()=>{post('/api/live/'+LID+'/poll',{question:pq.value,options:po.value.split(',')}).then(r=>r.error&&alert(r.error));};}
+const chat=document.getElementById('chat'),hands=document.getElementById('hands');let handList={};
+function render(evs){evs.forEach(e=>{last=Math.max(last,e.id);
+ if(e.kind==='stroke'&&!(MANAGE&&e.uid===ME))drawStroke(JSON.parse(e.data));
+ else if(e.kind==='clear'){cx.clearRect(0,0,cv.width,cv.height);}
+ else if(e.kind==='chat'){const d=document.createElement('div');d.innerHTML='<b></b> <span></span>';d.children[0].textContent=e.user+':';d.children[1].textContent=e.data;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+ else if(e.kind==='hand'){handList[e.uid]=e.user;hands.textContent=Object.values(handList).map(n=>'✋ '+n).join(', ');setTimeout(()=>{delete handList[e.uid];hands.textContent=Object.values(handList).map(n=>'✋ '+n).join(', ')||'None';},60000);}});}
+function renderPoll(ps){const el=document.getElementById('poll');if(!ps.length){return;}const p=ps[0];const tot=p.counts.reduce((a,b)=>a+b,0)||1;
+ el.innerHTML='<b></b>';el.firstChild.textContent=p.question+(p.active?'':' (closed)');
+ p.options.forEach((o,i)=>{const row=document.createElement('div');row.className='mt-1';const pct=Math.round(p.counts[i]/tot*100);
+  row.innerHTML='<div class="progress" style="height:22px"><div class="progress-bar" style="width:'+pct+'%"></div></div>';row.firstChild.firstChild.textContent=o+' · '+p.counts[i];
+  if(p.active&&p.voted===null&&!MANAGE){const b=document.createElement('button');b.className='btn btn-sm btn-outline-primary mt-1';b.textContent='Vote '+o;b.onclick=()=>post('/api/live/poll/'+p.id+'/vote',{option:i});row.appendChild(b);}el.appendChild(row);});
+ if(MANAGE&&p.active){const b=document.createElement('button');b.className='btn btn-sm btn-outline-danger mt-2';b.textContent='Close poll';b.onclick=()=>post('/api/live/poll/'+p.id+'/close');el.appendChild(b);}}
+async function poll(){try{const r=await (await fetch('/api/live/'+LID+'/events?after='+last)).json();render(r.events);renderPoll(r.polls);
+ const st=document.getElementById('st');st.textContent=r.status.toUpperCase();st.className='badge bg-'+(r.status==='live'?'danger':'secondary');}catch(e){} setTimeout(poll,1500);}
+poll();
+document.getElementById('cf').onsubmit=e=>{e.preventDefault();const m=document.getElementById('cm');if(m.value.trim())post('/api/live/'+LID+'/event',{kind:'chat',data:m.value});m.value='';};
+{% if not manage %}document.getElementById('hand').onclick=()=>post('/api/live/'+LID+'/event',{kind:'hand',data:'1'});{% endif %}
+</script>{% endblock %}

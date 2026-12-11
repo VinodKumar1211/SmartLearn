@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Assignments{% endblock %}{% block content %}
+<h3>Assignments</h3><h6>Pending</h6><div class="list-group mb-4">{% for a in pending %}<a class="list-group-item list-group-item-action d-flex justify-content-between" href="{{ url_for('assess.assignment', aid=a.id) }}">
+<span><b>{{ a.title }}</b> <small class="text-muted">{{ a.course.title }}</small></span><span class="{{ 'text-danger' if a.due_date and a.due_date < now }}">Due {{ a.due_date|dt('%d %b %H:%M') }}</span></a>{% else %}<div class="list-group-item text-muted">All caught up 🎉</div>{% endfor %}</div>
+<h6>Completed</h6><div class="list-group">{% for a, s in completed %}<a class="list-group-item list-group-item-action d-flex justify-content-between" href="{{ url_for('assess.assignment', aid=a.id) }}"><span>{{ a.title }}</span>
+<span>{% if s.marks is not none %}<span class="badge bg-success">{{ s.marks|round(1) }}/{{ a.max_marks }}</span>{% else %}<span class="badge bg-secondary">Awaiting grade</span>{% endif %}</span></a>{% else %}<div class="list-group-item text-muted">Nothing submitted yet.</div>{% endfor %}</div>{% endblock %}

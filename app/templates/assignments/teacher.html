@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Assignments{% endblock %}{% block content %}
+<h3>Assignments</h3>
+<form method="post" action="{{ url_for('assess.assignment_new') }}" class="card p-3 mb-3"><h6>Create assignment</h6><div class="row g-2">
+<div class="col-md-4"><select class="form-select" name="course_id">{% for c in courses %}<option value="{{ c.id }}">{{ c.title }}</option>{% endfor %}</select></div>
+<div class="col-md-5"><input class="form-control" name="title" placeholder="Title" required></div>
+<div class="col-md-3"><input class="form-control" type="datetime-local" name="due_date"></div>
+<div class="col-12"><textarea class="form-control" name="description" rows="2" placeholder="Instructions" required></textarea></div>
+<div class="col-md-9"><textarea class="form-control" name="model_answer" rows="2" placeholder="Model answer (optional - enables AI suggested marks)"></textarea></div>
+<div class="col-md-2"><input class="form-control" type="number" name="max_marks" value="100"></div><div class="col-md-1"><button class="btn btn-primary w-100">Add</button></div></div></form>
+<table class="table"><thead><tr><th>Title</th><th>Course</th><th>Due</th><th>Submissions</th></tr></thead><tbody>{% for a in items %}<tr><td><a href="{{ url_for('assess.submissions', aid=a.id) }}">{{ a.title }}</a></td><td>{{ a.course.title }}</td><td>{{ a.due_date|dt }}</td><td>{{ a.submissions|length }}</td></tr>{% else %}<tr><td colspan="4" class="text-muted">None yet.</td></tr>{% endfor %}</tbody></table>{% endblock %}

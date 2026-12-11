@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block title %}Home{% endblock %}{% block content %}
+<div class="hero mb-4 text-center">
+  <h1 class="display-5 fw-bold">Learn smarter with AI</h1>
+  <p class="lead mb-4">Adaptive learning paths, a 24/7 AI tutor, proctored tests, live classes and analytics - for Class 1 to Higher Education.</p>
+  {% if current_user.is_authenticated %}<a class="btn btn-light btn-lg" href="{{ url_for('main.dashboard') }}">Go to dashboard</a>
+  {% else %}<a class="btn btn-light btn-lg me-2" href="{{ url_for('auth.register') }}">Get started free</a><a class="btn btn-outline-light btn-lg" href="{{ url_for('courses.course_list') }}">Browse courses</a>{% endif %}
+</div>
+<div class="row g-3 mb-4 text-center">
+  <div class="col-4"><div class="card stat-card p-3"><div class="num">{{ stats.courses }}</div>Courses</div></div>
+  <div class="col-4"><div class="card stat-card p-3"><div class="num">{{ stats.learners }}</div>Learners</div></div>
+  <div class="col-4"><div class="card stat-card p-3"><div class="num">{{ stats.teachers }}</div>Teachers</div></div>
+</div>
+<div class="row g-3 mb-4">
+  {% for ic, h, d in [('bi-signpost-split','Adaptive learning path','ML models pick your next step from your performance.'),('bi-robot','AI tutor & chatbot','NLP answers doubts and solves maths step by step.'),('bi-camera-video','Proctored tests','Webcam, tab and behaviour monitoring with ML integrity scoring.'),('bi-graph-up-arrow','Predictive analytics','Score, pass and dropout-risk predictions for learners.')] %}
+  <div class="col-md-3"><div class="card h-100 p-3"><i class="bi {{ ic }} fs-2 text-primary"></i><h6 class="mt-2">{{ h }}</h6><p class="small text-muted mb-0">{{ d }}</p></div></div>{% endfor %}
+</div>
+<h4>Featured courses</h4>
+<div class="row g-3">{% for c in featured %}<div class="col-md-4"><a class="text-decoration-none" href="{{ url_for('courses.course_detail', cid=c.id) }}"><div class="card course-card p-3">
+  <span class="badge bg-primary mb-2 align-self-start">{{ c.category }}</span><h6 class="text-body">{{ c.title }}</h6><p class="small text-muted mb-0">{{ c.description[:100] }}</p></div></a></div>{% endfor %}</div>
+{% endblock %}

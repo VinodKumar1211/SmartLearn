@@ -1,0 +1,84 @@
+subject,question,answer
+Mathematics,what is a prime number,"A prime number is a natural number greater than 1 whose only divisors are 1 and itself, e.g. 2, 3, 5, 7, 11."
+Mathematics,what is the pythagorean theorem,"In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides: a^2 + b^2 = c^2."
+Mathematics,what is the area of a circle,"Area = pi x r^2, where r is the radius."
+Mathematics,what is the circumference of a circle,Circumference = 2 x pi x r.
+Mathematics,what is the quadratic formula,"For ax^2 + bx + c = 0, x = (-b +/- sqrt(b^2 - 4ac)) / (2a)."
+Mathematics,what is the discriminant,"D = b^2 - 4ac. D>0: two real roots, D=0: one repeated root, D<0: no real roots."
+Mathematics,what is a derivative,A derivative measures the instantaneous rate of change of a function: f'(x) = lim h->0 (f(x+h) - f(x))/h.
+Mathematics,what is an integral,An integral accumulates quantities such as area under a curve; it is the reverse process of differentiation.
+Mathematics,what is mean median and mode,"Mean is the average, median is the middle value when sorted, and mode is the most frequent value."
+Mathematics,what is probability,"Probability = favourable outcomes / total outcomes, a number between 0 and 1."
+Mathematics,what is the sum of angles in a triangle,The angles of a triangle add up to 180 degrees.
+Mathematics,what is lcm and hcf,LCM is the smallest common multiple of numbers; HCF (GCD) is the largest number dividing all of them. LCM x HCF = product of two numbers.
+Mathematics,what is sin cos and tan,"In a right triangle: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent."
+Mathematics,what is a fraction,A fraction a/b represents a parts out of b equal parts of a whole.
+Mathematics,what is simple interest,"Simple interest SI = (P x R x T) / 100, where P is principal, R rate per year and T time in years."
+Mathematics,what is compound interest,Amount A = P(1 + R/100)^T; compound interest = A - P.
+Mathematics,what is a matrix,"A matrix is a rectangular arrangement of numbers in rows and columns, used for linear transformations and solving systems of equations."
+Physics,what is newton's first law,An object stays at rest or in uniform motion unless acted on by a net external force (law of inertia).
+Physics,what is newton's second law,Force equals mass times acceleration: F = m x a.
+Physics,what is newton's third law,For every action there is an equal and opposite reaction.
+Physics,what is velocity,Velocity is the rate of change of displacement with time; it has magnitude and direction.
+Physics,what is acceleration,"Acceleration is the rate of change of velocity with time, measured in m/s^2."
+Physics,what is ohm's law,V = I x R: voltage across a conductor is proportional to the current through it at constant temperature.
+Physics,what is kinetic energy,"Kinetic energy = 1/2 m v^2, the energy of a body due to its motion."
+Physics,what is potential energy,"Gravitational potential energy = m g h, the energy stored due to position."
+Physics,what is the speed of light,About 3 x 10^8 metres per second in vacuum.
+Physics,what is gravity,Gravity is the force of attraction between masses. On Earth it gives free-fall acceleration g of about 9.8 m/s^2.
+Physics,what is work,Work = force x displacement x cos(theta); measured in joules.
+Physics,what is power,"Power is the rate of doing work: P = W / t, measured in watts."
+Physics,what is refraction,Refraction is the bending of light when it passes from one medium to another because its speed changes.
+Chemistry,what is an atom,"An atom is the smallest unit of an element, made of protons and neutrons in the nucleus and electrons around it."
+Chemistry,what is the periodic table,A table arranging elements by increasing atomic number so that elements with similar properties fall in the same group.
+Chemistry,what is an acid,"An acid releases H+ ions in water, tastes sour and turns blue litmus red; pH below 7."
+Chemistry,what is a base,"A base releases OH- ions in water, feels soapy and turns red litmus blue; pH above 7."
+Chemistry,what is ph,"pH measures acidity: 7 is neutral, below 7 acidic, above 7 basic."
+Chemistry,what is a chemical reaction,A process in which substances (reactants) change into new substances (products) with different properties.
+Chemistry,what is an ionic bond,"A bond formed by transfer of electrons from a metal to a non-metal, giving oppositely charged ions that attract."
+Chemistry,what is a covalent bond,A bond formed by sharing of electron pairs between atoms.
+Chemistry,what is the chemical formula of water,H2O - two hydrogen atoms bonded to one oxygen atom.
+Chemistry,what is an isotope,Atoms of the same element with the same number of protons but different numbers of neutrons.
+Biology,what is photosynthesis,Plants make glucose from carbon dioxide and water using sunlight: 6CO2 + 6H2O -> C6H12O6 + 6O2.
+Biology,what is a cell,The cell is the basic structural and functional unit of life.
+Biology,what is dna,"DNA is the molecule that carries genetic information, shaped as a double helix of nucleotides."
+Biology,what is the function of mitochondria,Mitochondria release energy (ATP) from food through cellular respiration - the powerhouse of the cell.
+Biology,what is respiration,"Respiration releases energy from glucose; aerobic respiration uses oxygen and produces CO2, water and ATP."
+Biology,what is a food chain,A sequence showing how energy passes from producers to herbivores to carnivores.
+Biology,what is evolution,"Gradual change in the inherited traits of populations over generations, driven largely by natural selection."
+Biology,what is the function of the heart,"The heart pumps blood through the body, delivering oxygen and nutrients and removing wastes."
+Biology,what is a gene,A gene is a segment of DNA that codes for a protein or a trait.
+Computer Science,what is an algorithm,"An algorithm is a finite, step-by-step set of instructions for solving a problem."
+Computer Science,what is python,"Python is a high-level, readable programming language widely used for web, data science and AI."
+Computer Science,what is a variable,A variable is a named location in memory that stores a value which can change.
+Computer Science,what is a function in programming,"A reusable block of code that performs a task, optionally taking inputs and returning a result."
+Computer Science,what is a loop,A loop repeats a block of code while a condition holds (for and while loops).
+Computer Science,what is a database,"An organised collection of data that can be stored, queried and updated, e.g. with SQL."
+Computer Science,what is machine learning,Machine learning lets computers learn patterns from data to make predictions without being explicitly programmed.
+Computer Science,what is supervised learning,"Learning from labelled examples to predict outputs, e.g. classification and regression."
+Computer Science,what is unsupervised learning,"Finding structure in unlabelled data, e.g. clustering with k-means."
+Computer Science,what is overfitting,"When a model memorises training data and performs poorly on new data. Use more data, regularisation or simpler models."
+Computer Science,what is a neural network,A model of connected layers of artificial neurons that learns weights through backpropagation.
+Computer Science,what is an ip address,A numerical label that identifies a device on a network.
+Computer Science,what is html,HyperText Markup Language - the standard language for structuring web pages.
+Computer Science,what is recursion,A function calling itself on a smaller sub-problem until a base case is reached.
+Computer Science,what is a stack,A last-in-first-out (LIFO) data structure with push and pop operations.
+Computer Science,what is a queue,A first-in-first-out (FIFO) data structure with enqueue and dequeue operations.
+English,what is a noun,"A noun names a person, place, thing or idea."
+English,what is a verb,"A verb expresses an action, occurrence or state of being."
+English,what is an adjective,An adjective describes or modifies a noun.
+English,what is a metaphor,"A figure of speech that says one thing is another to suggest a likeness, e.g. 'Time is a thief'."
+English,what is a simile,"A comparison using 'like' or 'as', e.g. 'as brave as a lion'."
+English,what is the difference between active and passive voice,In active voice the subject does the action ('Ravi wrote the letter'); in passive the subject receives it ('The letter was written by Ravi').
+English,what is a preposition,"A word showing the relation of a noun to another word, such as in, on, at, under."
+English,what is a synonym,A word with the same or nearly the same meaning as another word.
+Social Science,what is democracy,A system of government in which people choose their rulers through free and fair elections.
+Social Science,who was mahatma gandhi,Mahatma Gandhi led India's non-violent freedom struggle using satyagraha and is called the Father of the Nation.
+Social Science,what is the capital of india,New Delhi.
+Social Science,what is the constitution,The fundamental law of a country that sets out how it is governed and the rights and duties of citizens.
+Social Science,what are latitudes and longitudes,Imaginary lines used to locate places: latitudes run east-west (equator = 0 degrees) and longitudes north-south (prime meridian = 0 degrees).
+Social Science,what is climate,"The average weather pattern of a place observed over a long period, usually 30 years or more."
+Social Science,what is gdp,Gross Domestic Product - the total value of goods and services produced in a country in a year.
+EVS,why is water important,"All living things need water for survival; it is used for drinking, farming, cleaning and keeping our bodies working."
+EVS,what is pollution,"Pollution is the addition of harmful substances to air, water or soil that harm living things."
+EVS,what is recycling,"Turning used materials like paper, glass and plastic into new products to reduce waste."

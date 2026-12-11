@@ -1,0 +1,34 @@
+{% extends 'base.html' %}{% block title %}Dashboard{% endblock %}{% block content %}
+<h3>Hello, {{ current_user.name.split()[0] }} 👋</h3>
+<p class="text-muted">{{ current_user.class_label }} · 🔥 {{ current_user.streak }}-day streak · ⭐ {{ current_user.points }} points</p>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-3"><div class="card stat-card p-3"><div class="num">{{ progress|length }}</div>Enrolled classes</div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card p-3" style="border-color:#1cc88a"><div class="num">{{ done }}</div>Completed lessons</div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card p-3" style="border-color:#f6c23e"><div class="num">{{ pending|length }}</div>Pending assignments</div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card p-3" style="border-color:#36b9cc"><div class="num">{{ recs|length }}</div>AI recommendations</div></div>
+</div>
+<div class="row g-3">
+ <div class="col-lg-8">
+  <div class="card p-3 mb-3"><h6>Study time (last 14 days, minutes)</h6><div style="height:220px"><canvas id="c1"></canvas></div></div>
+  <div class="card p-3 mb-3"><h6>Quiz score trend</h6><div style="height:200px"><canvas id="c2"></canvas></div></div>
+  <div class="card p-3 mb-3"><h6>Course progress</h6>
+   {% for c, p in progress %}<div class="mb-2"><a href="{{ url_for('courses.course_detail', cid=c.id) }}">{{ c.title }}</a><div class="progress" style="height:10px"><div class="progress-bar" style="width:{{ (p*100)|round }}%"></div></div></div>
+   {% else %}<p class="text-muted mb-0">You haven't enrolled yet. <a href="{{ url_for('courses.classes') }}">Open My Classes</a>.</p>{% endfor %}</div>
+ </div>
+ <div class="col-lg-4">
+  <div class="card p-3 mb-3"><h6><i class="bi bi-cpu"></i> AI insights</h6>
+   <p class="mb-1">Predicted final score: <b>{{ pred.predicted_score|round|int }}%</b> (grade {{ pred.predicted_grade }})</p>
+   <p class="mb-1">Pass probability: <b>{{ (pred.pass_probability*100)|round|int }}%</b></p>
+   <p class="mb-1">Dropout risk: <b class="risk-{{ pred.risk_level }}">{{ pred.risk_level }}</b></p>
+   <p class="mb-1">Learner profile: <span class="badge bg-info">{{ pred.cluster }}</span> <span class="badge bg-secondary">{{ pred.learning_style }} learner</span></p>
+   {% if weak %}<p class="mb-0 small text-muted">Needs work: {{ weak[0][0] }} ({{ weak[0][1][0]|round|int }}%)</p>{% endif %}</div>
+  <div class="card p-3 mb-3"><h6>Upcoming deadlines</h6>{% for a in upcoming %}<a href="{{ url_for('assess.assignment', aid=a.id) }}" class="d-block small mb-1"><i class="bi bi-clock"></i> {{ a.title }} - {{ a.due_date|dt('%d %b') }}</a>{% else %}<span class="text-muted small">Nothing due soon.</span>{% endfor %}</div>
+  <div class="card p-3 mb-3"><h6>Recommended for you</h6>{% for r in recs %}<a href="{{ url_for('courses.course_detail', cid=r.course.id) }}" class="d-block small mb-1">{{ r.course.title }} <span class="text-muted">· {{ r.reason }}</span></a>{% endfor %}</div>
+  {% if live %}<div class="card p-3 mb-3"><h6>Live classes</h6>{% for l in live %}<a class="d-block small" href="{{ url_for('live.room', lid=l.id) }}">{{ l.title }} · {{ l.scheduled_at|dt('%d %b %H:%M') }} {% if l.status=='live' %}<span class="badge bg-danger">LIVE</span>{% endif %}</a>{% endfor %}</div>{% endif %}
+  <div class="card p-3"><h6>Achievements</h6>{% for b in badges %}<span class="badge bg-warning text-dark me-1"><i class="bi {{ b.badge.icon }}"></i> {{ b.badge.name }}</span>{% else %}<span class="text-muted small">Complete lessons to earn badges.</span>{% endfor %}</div>
+ </div>
+</div>{% endblock %}
+{% block scripts %}<script>
+chart('c1','bar',{{ days|tojson }},[{label:'Minutes',data:{{ minutes|tojson }},backgroundColor:'#4e73df'}]);
+chart('c2','line',{{ scores|map(attribute=0)|list|tojson }},[{label:'Score %',data:{{ scores|map(attribute=1)|list|tojson }},borderColor:'#1cc88a',tension:.3,fill:false}],{scales:{y:{min:0,max:100}}});
+</script>{% endblock %}

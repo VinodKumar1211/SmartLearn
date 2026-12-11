@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}About{% endblock %}{% block content %}
+<h2>About SmartLearn</h2>
+<p class="lead">SmartLearn is an AI-powered, cloud-ready e-learning platform that personalises learning for every student and removes routine work for teachers.</p>
+<div class="row g-3">{% for h,d in [('Personalised','Machine-learning models (Random Forest, ANN, K-Means, SVD) adapt paths and recommendations.'),('Accessible','Dark mode, dyslexia-friendly font, adjustable text size, text-to-speech, multilingual menus.'),('Intelligent tutoring','An NLP chatbot, knowledge-base retrieval and a SymPy step-by-step maths solver.'),('Insightful','Dashboards for students, teachers, parents and admins with dropout-risk prediction.')] %}
+<div class="col-md-6"><div class="card p-3 h-100"><h5>{{ h }}</h5><p class="mb-0">{{ d }}</p></div></div>{% endfor %}</div>{% endblock %}
